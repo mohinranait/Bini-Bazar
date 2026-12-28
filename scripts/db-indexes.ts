@@ -70,13 +70,13 @@ async function main() {
         }
 
         if (apply) {
+          // MongoDB allows only one index per key pattern, so the stricter one must go first
+          if (current?.name) await rows.dropIndex(current.name);
           await rows.createIndex(key, {
-            name: current ? `${index.name}_filled` : index.name,
+            name: index.name,
             ...(index.unique ? { unique: true } : {}),
             ...(onlyFilled ? { partialFilterExpression: filled } : {}),
           });
-          // Only now, so that the values are never without a unique index
-          if (current?.name) await rows.dropIndex(current.name);
         }
         console.log(`${apply ? "created" : "missing"} ${label}${current ? " in place of the stricter one" : ""}`);
       }
