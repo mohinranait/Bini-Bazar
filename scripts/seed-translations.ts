@@ -6,7 +6,7 @@ async function seedTranslations() {
   console.log("🌱 Seeding Site Translations...");
 
   try {
-    let existing = await db.orm.public.SiteTranslation.first();
+    const existing = await db.orm.public.SiteTranslation.first();
 
     if (existing) {
       const merged = {

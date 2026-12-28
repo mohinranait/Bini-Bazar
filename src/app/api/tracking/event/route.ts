@@ -25,17 +25,51 @@ type ClientForwardedEventBody = {
   userData?: ServerUserData | null;
 };
 
-const ALLOWED_CLIENT_FORWARDED_EVENTS = new Set<TrackingEventKey>([
-  "pageView",
-  "viewContent",
-  "addToCart",
-  "removeFromCart",
-  "viewCart",
-  "initiateCheckout",
-  "addPaymentInfo",
-  "search",
-  "lead",
-]);
+// Orders, new accounts and messages are not in it: the server sends those itself when they are saved
+const FORWARDED_EVENTS: Partial<Record<TrackingEventKey, string>> = {
+  pageView: "PageView",
+  viewContent: "ViewContent",
+  addToCart: "AddToCart",
+  removeFromCart: "RemoveFromCart",
+  viewCart: "ViewCart",
+  initiateCheckout: "InitiateCheckout",
+  addPaymentInfo: "AddPaymentInfo",
+  search: "Search",
+  lead: "Contact",
+};
+
+/**
+ * Safari forgets a cookie written by a script after a day or a week, and with it the ad a customer
+ * came from. Sent back by the server, the same cookie stays for the 90 days Meta counts with.
+ */
+function keepMetaCookies(req: NextRequest, response: NextResponse) {
+  const rawHost = (req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? "").split(",")[0].trim();
+  // Strip port (ignore bracketed IPv6 literals since they never use a cookie Domain)
+  const hostname = rawHost.startsWith("[") ? rawHost : rawHost.split(":")[0];
+  const isLocalOrIp =
+    !hostname ||
+    hostname === "localhost" ||
+    hostname.startsWith("[") ||
+    /^\d{1,3}(\.\d{1,3}){3}$/.test(hostname);
+  const labels = hostname.split(".");
+
+  for (const name of ["_fbp", "_fbc"]) {
+    const value = req.cookies.get(name)?.value;
+    // The number says on which domain the cookie is: example.com = 1, www.example.com = 2
+    const level = /^fb\.(\d)\.\d+\../.exec(value ?? "")?.[1];
+    if (!value || level === undefined) continue;
+    const domain =
+      !isLocalOrIp && labels.length > Number(level)
+        ? labels.slice(-(Number(level) + 1)).join(".")
+        : undefined;
+    response.cookies.set(name, value, {
+      ...(domain ? { domain } : {}),
+      path: "/",
+      maxAge: 60 * 60 * 24 * 90,
+      sameSite: "lax",
+    });
+  }
+}
 
 export async function POST(req: NextRequest) {
   try {
@@ -43,8 +77,8 @@ export async function POST(req: NextRequest) {
 
     if (
       !body?.eventKey ||
-      !ALLOWED_CLIENT_FORWARDED_EVENTS.has(body.eventKey) ||
       !body.metaEventName ||
+      FORWARDED_EVENTS[body.eventKey] !== body.metaEventName ||
       !body.ga4EventName ||
       !body.eventId
     ) {
@@ -83,7 +117,9 @@ export async function POST(req: NextRequest) {
           : undefined,
     });
 
-    return NextResponse.json({ success: true });
+    const response = NextResponse.json({ success: true });
+    if (body.eventKey === "pageView") keepMetaCookies(req, response);
+    return response;
   } catch (error) {
     console.error("Client-to-server tracking error:", error);
     return NextResponse.json({ success: false }, { status: 200 });
