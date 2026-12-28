@@ -1,5 +1,5 @@
 import { userSchema } from "@/components/validations/user.schema";
-import { OrmFieldAccessor, getErrorMessage } from "@/lib/orm-types";
+import { OrmFieldAccessor, getErrorMessage, isDuplicateError } from "@/lib/orm-types";
 import { PHONE_MESSAGE, normalizePhone } from "@/lib/phone";
 import { db } from "@/prisma/db";
 import { NextRequest, NextResponse } from "next/server";
@@ -59,12 +59,13 @@ export async function PATCH(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  let isAdmin = false;
   try {
     const body = (await req.json()) as Record<string, unknown>;
     const { id } = await params;
 
     const requester = await getOptionalAuthUser();
-    const isAdmin = requester?.role === "Admin";
+    isAdmin = requester?.role === "Admin";
 
     const isPasswordOnly =
       body.password !== undefined &&
@@ -204,6 +205,15 @@ export async function PATCH(
       { status: 200 }
     );
   } catch (error: unknown) {
+    if (isDuplicateError(error)) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: isAdmin ? "Phone already exists" : "এই মোবাইল নম্বরে আগে থেকেই একটি অ্যাকাউন্ট আছে",
+        },
+        { status: 409 }
+      );
+    }
     console.error("Update User Error:", error);
     return NextResponse.json(
       {

@@ -43,14 +43,27 @@ const FORWARDED_EVENTS: Partial<Record<TrackingEventKey, string>> = {
  * came from. Sent back by the server, the same cookie stays for the 90 days Meta counts with.
  */
 function keepMetaCookies(req: NextRequest, response: NextResponse) {
-  const labels = (req.headers.get("host") ?? "").split(":")[0].split(".");
+  const rawHost = (req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? "").split(",")[0].trim();
+  // Strip port (ignore bracketed IPv6 literals since they never use a cookie Domain)
+  const hostname = rawHost.startsWith("[") ? rawHost : rawHost.split(":")[0];
+  const isLocalOrIp =
+    !hostname ||
+    hostname === "localhost" ||
+    hostname.startsWith("[") ||
+    /^\d{1,3}(\.\d{1,3}){3}$/.test(hostname);
+  const labels = hostname.split(".");
+
   for (const name of ["_fbp", "_fbc"]) {
     const value = req.cookies.get(name)?.value;
     // The number says on which domain the cookie is: example.com = 1, www.example.com = 2
     const level = /^fb\.(\d)\.\d+\../.exec(value ?? "")?.[1];
     if (!value || level === undefined) continue;
+    const domain =
+      !isLocalOrIp && labels.length > Number(level)
+        ? labels.slice(-(Number(level) + 1)).join(".")
+        : undefined;
     response.cookies.set(name, value, {
-      domain: labels.slice(-(Number(level) + 1)).join("."),
+      ...(domain ? { domain } : {}),
       path: "/",
       maxAge: 60 * 60 * 24 * 90,
       sameSite: "lax",
