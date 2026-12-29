@@ -1,0 +1,38 @@
+# A push to main goes live by itself, see deploy.md. By hand: bash deploy/auto-deploy.sh again
+name: binibazar
+services:
+  shop:
+    container_name: binibazar
+    image: binibazar
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_BASE_URL: ${NEXT_PUBLIC_BASE_URL:?set it in .env}
+        COMMIT: ${COMMIT:-unknown}
+      secrets:
+        - env
+    restart: unless-stopped
+    # Only Nginx on this server can reach it
+    ports:
+      - "127.0.0.1:3003:3000"
+    volumes:
+      - ./.env:/app/.env:ro
+      - pictures:/app/.next/cache/images
+    mem_limit: 2g
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/robots.txt"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+      start_interval: 2s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+volumes:
+  pictures:
+secrets:
+  env:
+    file: ./.env

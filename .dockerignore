@@ -1,0 +1,14 @@
+node_modules
+.next
+.git
+.env*
+.agents
+.claude
+.cursor
+.devin
+marketing
+Dockerfile
+docker-compose.yml
+*.md
+deploy
+.github

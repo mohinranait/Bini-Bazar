@@ -1,0 +1,47 @@
+name: Deploy
+
+# The server fetches main by itself (deploy/auto-deploy.sh). This checks the code and then waits
+# until the live shop runs it, so a push shows here as green or red. It needs no secrets.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# A newer push replaces the one before: there is nothing left to wait for
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check the code
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx next typegen
+      - run: npm run typecheck
+
+  live:
+    name: Live on binibazar.com
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Wait until the shop runs this commit
+        run: |
+          for try in $(seq 1 100); do
+            now=$(curl -s -m 10 "https://binibazar.com/version.txt?try=$try" | head -c 60 || true)
+            if [ "$now" = "$GITHUB_SHA" ]; then echo "binibazar.com runs $GITHUB_SHA"; exit 0; fi
+            sleep 10
+          done
+          echo "::error::The shop still runs another version. On the server: journalctl -u binibazar-deploy -n 50"
+          exit 1
