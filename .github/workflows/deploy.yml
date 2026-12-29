@@ -43,5 +43,5 @@ jobs:
             if [ "$now" = "$GITHUB_SHA" ]; then echo "binibazar.com runs $GITHUB_SHA"; exit 0; fi
             sleep 10
           done
-          echo "::error::The shop still runs another version. On the server: journalctl -u binibazar-deploy -n 50"
+          echo "::error::The shop still runs another version. On the server: journalctl -u binibazar-deploy -t bash -n 50"
           exit 1
