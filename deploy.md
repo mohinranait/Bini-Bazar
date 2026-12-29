@@ -43,7 +43,7 @@ git push origin main
 
 1. GitHub **Actions** code check kore (`.github/workflows/deploy.yml`).
 2. Server protita minute e GitHub dekhe. Notun commit pele nije code ene build kore (`deploy/auto-deploy.sh`).
-3. Build cholar shomoy purano version cholte thake. Shesh hole notun ta chalu hoy, 3-5 minute lage.
+3. Build cholar shomoy purano version cholte thake. Shesh hole notun ta chalu hoy. Push theke live hote 2-4 minute lage.
 4. Build fail korle ba notun version chalu na hole purano version tai thake.
 
 ### Kaj hoyeche kina dekha
