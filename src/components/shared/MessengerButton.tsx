@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useGetAppSettingQuery } from "@/redux/service/setting";
-import Image from "next/image";
+import Image from "@/components/shared/Picture";
 import { trackContactClick } from "@/lib/tracking";
 
 const MessengerButton = () => {

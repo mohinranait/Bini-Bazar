@@ -2,7 +2,7 @@ import GetDateFormate from "@/components/shared/GetDateFormate";
 import CellAction from "./CellAction";
 import { ColumnDef } from "@tanstack/react-table";
 import { Image as LucidImage } from "lucide-react";
-import Image from "next/image";
+import Image from "@/components/shared/Picture";
 import { IRequestQuote } from "@/redux/service/request-quote/type";
 
 

@@ -14,7 +14,7 @@ import AlreadyExistsNotice from "@/components/shared/AlreadyExistsNotice";
 import { toast } from "sonner";
 import MediaModal from "../../media/components/MediaModal";
 import { FolderTree, Loader2, Plus, X, Image as ImageIcon } from "lucide-react";
-import Image from "next/image";
+import Image from "@/components/shared/Picture";
 import { ICategory } from "@/redux/service/categories/type";
 import { categorySchema, TCategoryFormData } from "@/components/validations/categories";
 import {

@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
+import Image from "@/components/shared/Picture";
 import { ColumnDef } from "@tanstack/react-table";
 import { Award, Hash } from "lucide-react";
 import { Badge } from "@/components/ui/badge";

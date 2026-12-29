@@ -14,7 +14,7 @@ import { useGetMediasQuery } from "@/redux/service/media";
 import { IMedia } from "@/redux/service/media/type";
 import { cn } from "@/lib/utils";
 import { Check } from "lucide-react";
-import Image from "next/image";
+import Image from "@/components/shared/Picture";
 import { useEffect, useRef, useState } from "react";
 import UploadMedia from "./UploadMedia";
 import Pagination from "@/components/shared/Pagination";

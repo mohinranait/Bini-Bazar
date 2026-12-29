@@ -16,7 +16,7 @@ import {
   Loader2,
   ChevronDown,
 } from "lucide-react";
-import Image from "next/image";
+import Image from "@/components/shared/Picture";
 import Link from "next/link";
 import { toast } from "sonner";
 

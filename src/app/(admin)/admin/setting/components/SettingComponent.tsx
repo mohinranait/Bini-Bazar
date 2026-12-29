@@ -39,7 +39,7 @@ import RegisterOfferTab from './RegisterOfferTab';
 import ThemeTab from './ThemeTab';
 import TrackingTab from './TrackingTab';
 import MediaModal from '../../media/components/MediaModal';
-import Image from 'next/image';
+import Image from '@/components/shared/Picture';
 
 export const tabs = [
   { id: 'general', label: 'General', icon: Settings },

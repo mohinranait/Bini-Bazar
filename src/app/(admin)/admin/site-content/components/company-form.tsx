@@ -19,7 +19,7 @@ import {
 } from "@/redux/service/site-content";
 import MediaModal from "../../media/components/MediaModal";
 import { Plus, X } from "lucide-react";
-import Image from "next/image";
+import Image from "@/components/shared/Picture";
 import { Label } from "@/components/ui/label";
 import handleErrors, { ErrorResponse } from "@/lib/handle-error";
 

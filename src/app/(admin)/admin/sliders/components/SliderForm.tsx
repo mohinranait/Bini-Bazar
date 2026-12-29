@@ -13,7 +13,7 @@ import { GlobalModal } from "@/components/shared/GlobalModal";
 import { toast } from "sonner";
 import MediaModal from "../../media/components/MediaModal";
 import { Bandage, Loader, Plus, X } from "lucide-react";
-import Image from "next/image";
+import Image from "@/components/shared/Picture";
 import { ISlider, TSliderType } from "@/redux/service/sliders/type";
 import { sliderSchema, TSliderInput } from "@/components/validations/slider";
 import { useCreateSliderMutation, useUpdateSliderMutation } from "@/redux/service/sliders";

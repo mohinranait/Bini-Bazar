@@ -3,7 +3,7 @@ import { Separator } from "@/components/ui/separator";
 import { useAppSelector } from "@/hooks/hooks";
 import { CURRENCY } from "@/lib/envSecret";
 import { Lock, ShieldCheck, Tag, X, CheckCircle2, Loader2 } from "lucide-react";
-import Image from "next/image";
+import Image from "@/components/shared/Picture";
 import { TMethodList } from "../page";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";

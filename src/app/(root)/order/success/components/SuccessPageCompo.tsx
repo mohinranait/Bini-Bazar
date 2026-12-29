@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import { trackPurchase } from "@/lib/tracking";
 import { useSearchParams } from "next/navigation";
 import { useGetOrderByTrackingNumberQuery } from "@/redux/service/orders";
-import Image from "next/image";
+import Image from "@/components/shared/Picture";
 import Link from "next/link";
 import { format } from "date-fns";
 import { toast } from "sonner";

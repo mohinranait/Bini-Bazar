@@ -8,7 +8,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
-import Image from "next/image";
+import Image from "@/components/shared/Picture";
 import Link from "next/link";
 import SectionHeader from '@/components/shared/SectionHeader';
 import { Building2 } from 'lucide-react';

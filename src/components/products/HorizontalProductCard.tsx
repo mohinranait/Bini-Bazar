@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
+import Image from '@/components/shared/Picture';
 import { IProduct } from '@/redux/service/products/type';
 import { CURRENCY } from '@/lib/envSecret';
 import findProductImage from '@/hooks/useFindProductImage';

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useLayoutEffect, useMemo, useRef, useState } from "react";
-import Image from "next/image";
+import Image from "@/components/shared/Picture";
 import Link from "next/link";
 import {
   ArrowDown,

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import Image from "@/components/shared/Picture";
 import Link from "next/link";
 import { AlertTriangle, Banknote, Package, Receipt, ShoppingCart, TrendingDown, TrendingUp } from "lucide-react";
 

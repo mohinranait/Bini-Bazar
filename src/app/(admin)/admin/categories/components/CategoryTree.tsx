@@ -14,7 +14,7 @@ import {
   Package,
   Layers,
 } from "lucide-react";
-import Image from "next/image";
+import Image from "@/components/shared/Picture";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";

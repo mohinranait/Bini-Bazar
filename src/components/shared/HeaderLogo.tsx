@@ -1,6 +1,6 @@
 'use client'
 import { useGetAppSettingQuery } from '@/redux/service/setting'
-import Image from 'next/image';
+import Image from '@/components/shared/Picture';
 import Link from 'next/link';
 import React from 'react'
 

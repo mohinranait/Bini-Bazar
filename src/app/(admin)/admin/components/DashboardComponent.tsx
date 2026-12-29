@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/components/shared/Picture";
 import { format } from "date-fns";
 import {
   Area,

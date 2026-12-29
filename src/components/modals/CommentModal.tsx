@@ -4,7 +4,7 @@ import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { setCommentModal } from "@/redux/features/uiSlice";
 import { Button } from "../ui/button";
 import { Textarea } from "../ui/textarea";
-import Image from "next/image";
+import Image from "@/components/shared/Picture";
 import { Pen, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 

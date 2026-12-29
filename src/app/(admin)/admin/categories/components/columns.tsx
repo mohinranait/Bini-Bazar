@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/components/shared/Picture";
 import { ColumnDef } from "@tanstack/react-table";
 import { Folder, Package, ExternalLink, Hash } from "lucide-react";
 import GetDateFormate from "@/components/shared/GetDateFormate";

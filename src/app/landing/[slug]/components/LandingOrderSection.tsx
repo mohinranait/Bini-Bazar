@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useMemo, useRef } from 'react';
-import Image from 'next/image';
+import Image from '@/components/shared/Picture';
 import { useRouter } from 'next/navigation';
 import { AlertCircle, Loader2, Minus, Plus } from 'lucide-react';
 import { CURRENCY } from '@/lib/envSecret';

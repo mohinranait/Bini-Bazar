@@ -1,6 +1,6 @@
 import { PRODUCT_IMG } from '@/lib/default-import';
 import { ICategory } from '@/redux/service/categories/type';
-import Image from 'next/image';
+import Image from '@/components/shared/Picture';
 import Link from 'next/link';
 import { categoryHref } from '@/lib/category-link';
 

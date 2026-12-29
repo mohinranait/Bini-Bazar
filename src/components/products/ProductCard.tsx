@@ -1,7 +1,7 @@
 'use client';
 import { IProduct } from "@/redux/service/products/type";
 import { ArrowRight, Heart, ShoppingCart } from "lucide-react";
-import Image from "next/image";
+import Image from "@/components/shared/Picture";
 import { CURRENCY } from "@/lib/envSecret";
 import { cn } from "@/lib/utils";
 import { ICartItem } from "@/redux/service/orders/type";

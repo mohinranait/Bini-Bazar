@@ -1,6 +1,6 @@
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { CreditCard, Truck } from 'lucide-react';
-import Image from 'next/image';
+import Image from '@/components/shared/Picture';
 import { TMethodList } from '../page';
 import { TPaymentMethod } from '@/redux/service/orders/type';
 

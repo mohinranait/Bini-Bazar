@@ -32,7 +32,7 @@ import {
   Loader2,
   Sparkles,
 } from "lucide-react";
-import Image from "next/image";
+import Image from "@/components/shared/Picture";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";

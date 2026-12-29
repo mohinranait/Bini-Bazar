@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import Image from 'next/image';
+import Image from '@/components/shared/Picture';
 import { ArrowDown, MessageCircle, Phone, Play, Star, Truck } from 'lucide-react';
 import { CURRENCY } from '@/lib/envSecret';
 import { IProduct } from '@/redux/service/products/type';

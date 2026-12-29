@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import ReactQuill, { type Quill } from "react-quill-new";
 import "react-quill-new/dist/quill.snow.css";
 import MediaModal from "@/app/(admin)/admin/media/components/MediaModal";
+import { lightPicture } from "@/lib/light-picture";
 
 type Props = {
   value: string;
@@ -14,12 +15,8 @@ type Props = {
 /** How the editor writes a text with nothing in it. */
 const EMPTY = "<p></p>";
 
-/**
- * An uploaded picture can be several MB. Cloudinary then sends a copy that is as wide as the
- * page needs, in the lightest format the visitor's browser knows. Other addresses stay as is.
- */
-const lightPicture = (url: string) =>
-  url.replace(/^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(?=v\d+\/)/, "$1c_limit,w_1200,f_auto,q_auto/");
+/** The page of a product is never wider than this, and the browser picks the format. */
+const lightCopy = (url: string) => lightPicture(url, 1200, "f_auto");
 
 const QuillEditor: FC<Props> = ({ value, callBack,placeholder="Write here..." }) => {
   // Where the pictures picked in the media library go; null while the library is closed
@@ -75,7 +72,7 @@ const QuillEditor: FC<Props> = ({ value, callBack,placeholder="Write here..." })
   const insertPictures = (urls: string[]) => {
     if (!picking) return;
     const { quill, index } = picking;
-    urls.forEach((url, i) => quill.insertEmbed(index + i, "image", lightPicture(url), "user"));
+    urls.forEach((url, i) => quill.insertEmbed(index + i, "image", lightCopy(url), "user"));
     quill.setSelection(index + urls.length, 0, "silent");
   };
 

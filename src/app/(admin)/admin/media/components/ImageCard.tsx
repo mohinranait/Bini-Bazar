@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button'
 import { useDeleteMediaMutation } from '@/redux/service/media'
 import { IMedia } from '@/redux/service/media/type'
 import {  LoaderCircle, Trash2 } from 'lucide-react'
-import Image from 'next/image'
+import Image from '@/components/shared/Picture'
 import { useState } from 'react'
 import { toast } from 'sonner'
 

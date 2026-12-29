@@ -28,7 +28,7 @@ import {
   X,
 } from "lucide-react";
 
-import Image from "next/image";
+import Image from "@/components/shared/Picture";
 
 import { useCallback, useState } from "react";
 

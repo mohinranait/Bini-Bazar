@@ -1,7 +1,7 @@
 "use client";
 
 import { ReactNode, useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import Image from "@/components/shared/Picture";
 import { ChevronDown, Star } from "lucide-react";
 
 import { Checkbox } from "@/components/ui/checkbox";

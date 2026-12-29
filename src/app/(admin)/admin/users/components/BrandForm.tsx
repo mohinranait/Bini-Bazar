@@ -15,7 +15,7 @@ import { brandSchema, TBrandInput } from "@/components/validations/brands";
 import { toast } from "sonner";
 import MediaModal from "../../media/components/MediaModal";
 import { Bandage, Loader, Plus, X } from "lucide-react";
-import Image from "next/image";
+import Image from "@/components/shared/Picture";
 import { IBrand } from "@/redux/service/brand/type";
 import handleErrors, { ErrorResponse } from "@/lib/handle-error";
 

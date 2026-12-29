@@ -3,7 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import CellAction from "./CellAction";
 import { ColumnDef } from "@tanstack/react-table";
 import { Image as LucidImage } from "lucide-react";
-import Image from "next/image";
+import Image from "@/components/shared/Picture";
 import { ISlider } from "@/redux/service/sliders/type";
 
 

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
+import Image from "@/components/shared/Picture";
 import Link from "next/link";
 import { Download, Printer, Loader2, ExternalLink, Package, Handshake } from "lucide-react";
 import {

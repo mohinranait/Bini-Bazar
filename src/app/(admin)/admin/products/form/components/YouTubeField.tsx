@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import Image from "@/components/shared/Picture";
 import { AlertTriangle, CheckCircle2, ExternalLink, Play, Video, X } from "lucide-react";
 
 import { Input } from "@/components/ui/input";

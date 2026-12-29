@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import Image from '@/components/shared/Picture';
 import { Phone } from 'lucide-react';
 import { IAppSettings } from '@/models/app-setting';
 

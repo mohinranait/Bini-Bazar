@@ -7,7 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Switch } from '@/components/ui/switch';
 import { IAppSettings } from '@/models/app-setting';
 import { useState } from 'react';
-import Image from 'next/image';
+import Image from '@/components/shared/Picture';
 import { Button } from '@/components/ui/button';
 import { Plus, X } from 'lucide-react';
 import MediaModal from '../../media/components/MediaModal';
