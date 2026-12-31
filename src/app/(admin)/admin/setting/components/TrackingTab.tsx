@@ -135,6 +135,7 @@ const TrackingTab = ({ settings, callBack }: Props) => {
                 value={tracking.metaDomainVerification || ""}
                 onChange={(e) => callBack("tracking.metaDomainVerification", e.target.value)}
                 placeholder="e.g. abc123xyz456..."
+                autoComplete="off"
                 className="font-mono"
               />
               <p className="text-xs text-muted-foreground">
@@ -173,6 +174,8 @@ const TrackingTab = ({ settings, callBack }: Props) => {
               <div className="relative">
                 <Input
                   type={showCapiToken ? "text" : "password"}
+                  // Not the login of the admin: "off" alone does not stop Chrome from filling it in
+                  autoComplete="new-password"
                   value={tracking.metaCapiAccessToken || ""}
                   onChange={(e) => callBack("tracking.metaCapiAccessToken", e.target.value)}
                   placeholder="EAAG..."
@@ -322,6 +325,7 @@ const TrackingTab = ({ settings, callBack }: Props) => {
                   value={tracking.ga4MeasurementId || ""}
                   onChange={(e) => callBack("tracking.ga4MeasurementId", e.target.value)}
                   placeholder="e.g. G-XXXXXXXXXX"
+                  autoComplete="off"
                   className="font-mono"
                 />
               </div>
@@ -331,6 +335,7 @@ const TrackingTab = ({ settings, callBack }: Props) => {
                 <div className="relative">
                   <Input
                     type={showGa4Secret ? "text" : "password"}
+                    autoComplete="new-password"
                     value={tracking.ga4ApiSecret || ""}
                     onChange={(e) => callBack("tracking.ga4ApiSecret", e.target.value)}
                     placeholder="Measurement Protocol API Secret"
